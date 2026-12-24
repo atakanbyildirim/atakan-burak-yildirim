@@ -37,7 +37,7 @@
   };
   toggle?.addEventListener('click', () => setNav(!nav.classList.contains('is-open')));
   nav?.addEventListener('click', (e) => { if (e.target.closest('a')) setNav(false); });
-  window.matchMedia('(min-width: 1025px)').addEventListener('change', (e) => { if (e.matches) setNav(false); });
+  window.matchMedia('(min-width: 1101px)').addEventListener('change', (e) => { if (e.matches) setNav(false); });
 
   /* Hizmetler açılır menüsü */
   const menus = [...d.querySelectorAll('.has-menu')];
@@ -56,7 +56,7 @@
     });
   });
   d.addEventListener('click', (e) => {
-    if (window.innerWidth > 1024) menus.forEach((m) => { if (!m.contains(e.target)) closeMenus(); });
+    if (window.innerWidth > 1100) menus.forEach((m) => { if (!m.contains(e.target)) closeMenus(); });
   });
   d.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { closeMenus(); setNav(false); }
@@ -107,7 +107,28 @@
       tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
       panels.forEach((p, k) => { p.hidden = k !== i; });
       if (focus) tabs[i].focus();
+      tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      setTimeout(syncNav, 350);
     };
+
+    /* Sığmayan sekmeler: ok düğmeleri, fare tekeri ve kaydırma çubuğu */
+    const strip = root.querySelector('.tab-list');
+    const navs = [...root.querySelectorAll('.tab-nav')];
+    const syncNav = () => {
+      const max = strip.scrollWidth - strip.clientWidth;
+      navs.forEach((n) => { n.hidden = max < 4 || (n.dataset.dir === '-1' ? strip.scrollLeft < 4 : strip.scrollLeft > max - 4); });
+    };
+    navs.forEach((n) => n.addEventListener('click', () => {
+      strip.scrollBy({ left: Number(n.dataset.dir) * Math.max(140, strip.clientWidth * 0.7), behavior: reduceMotion ? 'auto' : 'smooth' });
+    }));
+    strip.addEventListener('scroll', syncNav, { passive: true });
+    strip.addEventListener('wheel', (e) => {
+      if (strip.scrollWidth <= strip.clientWidth || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      e.preventDefault();
+      strip.scrollLeft += e.deltaY;
+    }, { passive: false });
+    window.addEventListener('resize', syncNav);
+    syncNav();
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => select(i));
       t.addEventListener('keydown', (e) => {
