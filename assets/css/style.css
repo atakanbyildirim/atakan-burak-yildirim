@@ -767,7 +767,7 @@ html:not(.js) .tab-panel[hidden] { display: block; }
 .ba-tag.is-after { right: 12px; background: var(--ok); }
 .ba-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
 .ba-legend li { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: .86rem; line-height: 1.4; }
-.ba-legend b { width: 24px; height: 24px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--ok); color: #fff; font: 600 .78rem var(--font-mono); }
+.ba-legend b { width: 24px; height: 24px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--accent-fill); color: var(--accent-ink); font: 600 .78rem var(--font-mono); }
 .ba-legend strong { display: block; color: var(--text); font-weight: 600; }
 /* Kart çizimindeki canlı ayrıntılar: sinyal akışı, LED'ler, duman, arıza işaretleri */
 .pcb-flow { fill: none; stroke: #d6e7ff; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 6 94; stroke-dashoffset: 6; animation: pcb-flow 2.6s linear infinite; }
