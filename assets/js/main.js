@@ -14,8 +14,10 @@
     const y = window.scrollY;
     header?.classList.toggle('is-scrolled', y > 8);
     if (progress) {
-      const max = d.documentElement.scrollHeight - window.innerHeight;
-      progress.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+      /* Aynı birimde ölç: büyük ekranlarda sayfa ölçeklendiği için innerHeight ile karışmasın */
+      const page = d.scrollingElement || d.documentElement;
+      const max = page.scrollHeight - page.clientHeight;
+      progress.style.setProperty('--p', max > 0 ? Math.min(1, page.scrollTop / max).toFixed(4) : 0);
     }
     if (hero && !reduceMotion && y < hero.offsetHeight) hero.style.setProperty('--sy', (y * 0.18).toFixed(1));
   };
